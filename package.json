@@ -47,17 +47,13 @@
 		"src"
 	],
 	"devDependencies": {
-		"@11ty/eleventy": "^3.1.2",
+		"@11ty/eleventy": "^3.1.8",
 		"@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
-		"esbuild": "^0.25.9",
-		"eslint": "^9.33.0",
-		"eslint-plugin-import": "^2.32.0",
-		"gh-pages": "^6.3.0",
-		"prettier": "^3.6.2",
-		"pretty-quick": "^4.2.2"
+		"esbuild": "^0.28.2",
+		"eslint": "^10.16.0",
+		"gh-pages": "^6.3.0"
 	},
 	"scripts": {
-		"prepare": "git config core.hooksPath .git-hooks",
 		"test": "node --test 'test/**/*.test.js'",
 		"start": "npx esbuild --servedir=.",
 		"build": "node build.js",
@@ -68,22 +64,12 @@
 		"docs:deploy": "npm run docs:build && gh-pages -d www --dotfiles",
 		"lint": "eslint '{src,test}/**/*.js'"
 	},
-	"prettier": {
-		"bracketSpacing": true,
-		"semi": true,
-		"singleQuote": true,
-		"trailingComma": "none",
-		"useTabs": true,
-		"tabWidth": 4,
-		"arrowParens": "avoid",
-		"printWidth": 80
-	},
 	"sideEffects": [
 		"src/index.js",
 		"src/bootstrap/all.js",
 		"src/bootstrap/css.js"
 	],
 	"engines": {
-		"node": "^12.20.0 || ^14.13.1 || >=16.0.0"
+		"node": ">=20.0.0"
 	}
 }
